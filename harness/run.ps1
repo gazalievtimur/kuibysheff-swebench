@@ -44,6 +44,9 @@ $dotenvRoot = $RepoRoot
 if ($dotenvRoot) {
     $dotenvRoot = (Resolve-Path $dotenvRoot).Path
     Import-LocalDotEnv (Join-Path $dotenvRoot ".env")
+} elseif (Test-Path -LiteralPath (Join-Path $WorkflowDir "..\.env")) {
+    $dotenvRoot = (Resolve-Path (Join-Path $WorkflowDir "..")).Path
+    Import-LocalDotEnv (Join-Path $dotenvRoot ".env")
 } elseif (Test-Path -LiteralPath (Join-Path $WorkflowDir "..\..\Cargo.toml")) {
     $dotenvRoot = (Resolve-Path (Join-Path $WorkflowDir "..\..")).Path
     Import-LocalDotEnv (Join-Path $dotenvRoot ".env")
@@ -71,5 +74,14 @@ if ($AgentBin) { $pyArgs += @("--agent-bin", $AgentBin) }
 $pyArgs += $RemainingArgs
 
 Write-Host "Running: $($python.Source) $($pyArgs -join ' ')"
-& $python.Source @pyArgs
-exit $LASTEXITCODE
+# Python logs INFO to stderr; under $ErrorActionPreference=Stop that becomes terminating.
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+try {
+    & $python.Source @pyArgs
+    $code = 0
+    if (Test-Path variable:/LASTEXITCODE) { $code = [int]$LASTEXITCODE }
+} finally {
+    $ErrorActionPreference = $prevEap
+}
+exit $code

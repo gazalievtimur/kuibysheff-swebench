@@ -54,5 +54,5 @@ Uses CLI `init` / `config import` / `run` and grades patches — see [CONTRACT.m
 
 ## Related
 
-- [kuibysheff-aoc](https://github.com/gazalievtimur/kuibysheff-aoc)
-- [kuibysheff-1c-live](https://github.com/gazalievtimur/kuibysheff-1c-live)
+- [kuibysheff-aoc](https://github.com/gybson63/kuibysheff-aoc)
+- [kuibysheff-1c-live](https://github.com/gybson63/kuibysheff-1c-live)

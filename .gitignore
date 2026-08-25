@@ -1,0 +1,9 @@
+.env
+agent-config.local.yaml
+harness/runs/
+harness/artifacts/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.venv/
+venv/

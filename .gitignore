@@ -1,7 +1,10 @@
-.env
+﻿.env
 agent-config.local.yaml
 harness/runs/
 harness/artifacts/
+logs/
+*.regression-*.json
+live-run.log
 **/__pycache__/
 **/.pytest_cache/
 *.pyc
